@@ -4855,6 +4855,35 @@ addUser(manolo, function (user) {
     <li>Problema: varios callbacks uno dentro de otro se vuelven ilegibles (<i>callback hell</i>). Por eso se inventaron las promesas.</li>
   </ul></div>
 
+  <div class="card span2"><h3>Callback paso a paso: el viaje de father</h3>
+  <p>Del ejercicio de deberes (<code>1.callbacks/exercise-1</code>). Pulsa <b>Siguiente</b>: la línea marcada es la que se ejecuta, y abajo ves qué vale cada caja. El hueco de la función se llama <code>operacion</code> para que se entienda mejor: es lo mismo que <code>callback</code>, con otro nombre.</p>
+  <div id="cbs">
+  <style>
+  #cbs .cbs-code{font:13px/1.5 var(--f-mono);background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:8px 0;margin:8px 0 12px}
+  #cbs .cbs-ln{padding:1px 14px;white-space:pre;color:var(--muted);border-left:3px solid transparent}
+  #cbs .cbs-ln.on{background:var(--accent-soft);color:var(--fg);border-left-color:var(--c-asi)}
+  #cbs .cbs-exp{min-height:68px;margin-bottom:10px}
+  #cbs .cbs-vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin-bottom:12px}
+  #cbs .cbs-v{border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+  #cbs .cbs-v.new{border-color:var(--c-asi);background:var(--accent-soft)}
+  #cbs .cbs-k{font:12px var(--f-mono);color:var(--muted)}
+  #cbs .cbs-x{font:14px var(--f-mono)}
+  #cbs .cbs-bar{display:flex;align-items:center;gap:10px}
+  #cbs .cbs-bar button{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+  #cbs .cbs-bar button:disabled{opacity:.4;cursor:default}
+  #cbs .cbs-cnt{font-size:13px;color:var(--muted)}
+  </style>
+  <div class="cbs-code"></div>
+  <div class="cbs-exp"></div>
+  <div class="cbs-vals"></div>
+  <div class="cbs-bar"><button type="button" class="cbs-prev">Anterior</button><button type="button" class="cbs-next">Siguiente</button><span class="cbs-cnt"></span></div>
+  </div>
+  <ul>
+    <li>Programar es dar <b>saltitos</b>: <code>father</code> → <code>sum</code> → vuelve a <code>father</code> → apunta en la lista.</li>
+    <li>La cuenta se hace <b>dentro de <code>sum</code></b>. En <code>father</code> solo se <b>pide</b>, como un camarero que pide el plato a la cocina.</li>
+    <li>El nombre <code>sum</code> no hace nada: lo que suma es el <code>a + b</code> de dentro. El nombre es una etiqueta para ti.</li>
+  </ul></div>
+
   <h3 class="grp">3 · Promesas</h3>
 
   <div class="card"><h3>Usar una promesa: then y catch</h3>
@@ -5055,6 +5084,47 @@ getCharactersAndPaint();</code></pre>
   </ul></div>
 </div>
 </section>
+<script>
+(function () {
+  const raiz = document.getElementById('cbs');
+  if (!raiz) return;
+  const L = ["const numbersList = [];","","function sum(a, b) {","    return a + b;","}","","function father(a, b, operacion) {","    const resultado = operacion(a, b);","    numbersList.push(resultado);","}","","father(5, 3, sum);","console.log(numbersList);"];
+  const S = [
+    {on:[0],t:"Salto 1. Se crea la lista vacía: la libreta donde se apuntarán los resultados.",v:{"numbersList":"[ ]"},n:["numbersList"]},
+    {on:[2,3,4,6,7,8,9],t:"Salto 2. JavaScript lee las dos recetas (sum y father), pero no las cocina todavía. Solo se las aprende.",v:{"numbersList":"[ ]"},n:[]},
+    {on:[11],t:"Salto 3. Aquí empieza todo: se usa father. Reparte por orden: el 5 al primer hueco, el 3 al segundo y la función sum al tercero.",v:{"numbersList":"[ ]","a":"5","b":"3","operacion":"sum"},n:["a","b","operacion"]},
+    {on:[7],t:"Salto 4. Dentro de father. operacion(a, b) se convierte en sum(5, 3). Hay paréntesis, así que hay que ejecutar sum. resultado se queda esperando.",v:{"numbersList":"[ ]","a":"5","b":"3","operacion":"sum","resultado":"esperando…"},n:["resultado"]},
+    {on:[3],t:"Salto 5. Salta arriba, a sum. Aquí sí se hace la cuenta: 5 + 3 = 8. return devuelve el 8 a quien la llamó: a father.",v:{"numbersList":"[ ]","a":"5","b":"3","operacion":"sum","resultado":"esperando…","sum devuelve":"8"},n:["sum devuelve"]},
+    {on:[7],t:"Salto 6. Vuelve a father con el 8. Ahora resultado ya vale 8.",v:{"numbersList":"[ ]","a":"5","b":"3","operacion":"sum","resultado":"8"},n:["resultado"]},
+    {on:[8],t:"Salto 7. push mete el 8 al final de la libreta. father ha terminado.",v:{"numbersList":"[ 8 ]","a":"5","b":"3","operacion":"sum","resultado":"8"},n:["numbersList"]},
+    {on:[12],t:"Salto 8. Fuera otra vez. Se enseña la libreta por consola: [ 8 ].",v:{"numbersList":"[ 8 ]"},n:[]}
+  ];
+  const code = raiz.querySelector('.cbs-code');
+  L.forEach(l => { const d = document.createElement('div'); d.className = 'cbs-ln'; d.textContent = l || ' '; code.append(d); });
+  const lineas = [...code.children];
+  const exp = raiz.querySelector('.cbs-exp'), vals = raiz.querySelector('.cbs-vals');
+  const prev = raiz.querySelector('.cbs-prev'), next = raiz.querySelector('.cbs-next'), cnt = raiz.querySelector('.cbs-cnt');
+  let i = 0;
+  function pintar() {
+    const s = S[i];
+    lineas.forEach((d, k) => d.classList.toggle('on', s.on.includes(k)));
+    exp.textContent = s.t;
+    vals.innerHTML = '';
+    for (const k in s.v) {
+      const b = document.createElement('div');
+      b.className = 'cbs-v' + (s.n.includes(k) ? ' new' : '');
+      const a = document.createElement('div'); a.className = 'cbs-k'; a.textContent = k;
+      const x = document.createElement('div'); x.className = 'cbs-x'; x.textContent = s.v[k];
+      b.append(a, x); vals.append(b);
+    }
+    cnt.textContent = (i + 1) + ' de ' + S.length;
+    prev.disabled = i === 0; next.disabled = i === S.length - 1;
+  }
+  prev.addEventListener('click', () => { if (i > 0) { i--; pintar(); } });
+  next.addEventListener('click', () => { if (i < S.length - 1) { i++; pintar(); } });
+  pintar();
+})();
+</script>
 
 <section class="area" id="glosario" data-a="glo">
 <h2>Diccionario</h2>

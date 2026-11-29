@@ -10,7 +10,7 @@
 :root{
   --bg:#f3f5f9; --surface:#ffffff; --fg:#17202e; --muted:#5b6678; --line:#dbe1ea;
   --accent:#2545c4; --accent-soft:#e4e9fb; --mark:#fff1a8; --code-bg:#f0f2f7;
-  --c-term:#0f7a5a; --c-git:#c2410c; --c-html:#7c3aed; --c-js:#2545c4; --c-cond:#b4237a; --c-loop:#0e7490; --c-fn:#a16207; --c-arr:#4d7c0f; --c-ia:#6b5b95; --c-sql:#9f1239; --c-obj:#a21caf; --c-node:#15803d; --c-hc:#be185d; --c-base:#b45309; --c-dom:#0369a1; --c-asi:#4338ca;
+  --c-term:#0f7a5a; --c-git:#c2410c; --c-html:#7c3aed; --c-js:#2545c4; --c-cond:#b4237a; --c-loop:#0e7490; --c-fn:#a16207; --c-arr:#4d7c0f; --c-ia:#6b5b95; --c-sql:#9f1239; --c-obj:#a21caf; --c-node:#15803d; --c-hc:#be185d; --c-base:#b45309; --c-dom:#0369a1; --c-asi:#4338ca; --c-ata:#475569;
   --ok:#0f7a5a; --bad:#b42318;
   --tok-com:#6b7686; --tok-str:#0f7a5a; --tok-kw:#9f1f9f; --tok-num:#b45309;
   --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
@@ -20,13 +20,13 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0f141c; --surface:#171e2a; --fg:#e6ebf3; --muted:#9aa5b8; --line:#2a3445;
   --accent:#8ea4ff; --accent-soft:#1f2a4a; --mark:#5a4b0d; --code-bg:#111823;
-  --c-term:#4fd1a5; --c-git:#fb923c; --c-html:#b79cff; --c-js:#8ea4ff; --c-cond:#f472b6; --c-loop:#22d3ee; --c-fn:#facc15; --c-arr:#a3e635; --c-ia:#c4b5fd; --c-sql:#fb7185; --c-obj:#e879f9; --c-node:#86efac; --c-hc:#f9a8d4; --c-base:#fbbf24; --c-dom:#7dd3fc; --c-asi:#a5b4fc;
+  --c-term:#4fd1a5; --c-git:#fb923c; --c-html:#b79cff; --c-js:#8ea4ff; --c-cond:#f472b6; --c-loop:#22d3ee; --c-fn:#facc15; --c-arr:#a3e635; --c-ia:#c4b5fd; --c-sql:#fb7185; --c-obj:#e879f9; --c-node:#86efac; --c-hc:#f9a8d4; --c-base:#fbbf24; --c-dom:#7dd3fc; --c-asi:#a5b4fc; --c-ata:#cbd5e1;
   --ok:#4fd1a5; --bad:#f87171;
   --tok-com:#7d889b; --tok-str:#6ee7b7; --tok-kw:#f0abfc; --tok-num:#fdba74; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f141c; --surface:#171e2a; --fg:#e6ebf3; --muted:#9aa5b8; --line:#2a3445;
   --accent:#8ea4ff; --accent-soft:#1f2a4a; --mark:#5a4b0d; --code-bg:#111823;
-  --c-term:#4fd1a5; --c-git:#fb923c; --c-html:#b79cff; --c-js:#8ea4ff; --c-cond:#f472b6; --c-loop:#22d3ee; --c-fn:#facc15; --c-arr:#a3e635; --c-ia:#c4b5fd; --c-sql:#fb7185; --c-obj:#e879f9; --c-node:#86efac; --c-hc:#f9a8d4; --c-base:#fbbf24; --c-dom:#7dd3fc; --c-asi:#a5b4fc;
+  --c-term:#4fd1a5; --c-git:#fb923c; --c-html:#b79cff; --c-js:#8ea4ff; --c-cond:#f472b6; --c-loop:#22d3ee; --c-fn:#facc15; --c-arr:#a3e635; --c-ia:#c4b5fd; --c-sql:#fb7185; --c-obj:#e879f9; --c-node:#86efac; --c-hc:#f9a8d4; --c-base:#fbbf24; --c-dom:#7dd3fc; --c-asi:#a5b4fc; --c-ata:#cbd5e1;
   --ok:#4fd1a5; --bad:#f87171;
   --tok-com:#7d889b; --tok-str:#6ee7b7; --tok-kw:#f0abfc; --tok-num:#fdba74; color-scheme:dark}
 
@@ -172,7 +172,7 @@ svg text{font-family:var(--f-body)}
 .fc-dot2{fill:var(--c-git)}
 
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-[data-a="term"]{--dot:var(--c-term)}[data-a="git"]{--dot:var(--c-git)}[data-a="html"]{--dot:var(--c-html)}[data-a="js"]{--dot:var(--c-js)}[data-a="cond"]{--dot:var(--c-cond)}[data-a="ej"]{--dot:var(--accent)}[data-a="loop"]{--dot:var(--c-loop)}[data-a="fn"]{--dot:var(--c-fn)}[data-a="arr"]{--dot:var(--c-arr)}[data-a="ia"]{--dot:var(--c-ia)}[data-a="sql"]{--dot:var(--c-sql)}[data-a="obj"]{--dot:var(--c-obj)}[data-a="node"]{--dot:var(--c-node)}[data-a="hc"]{--dot:var(--c-hc)}[data-a="base"]{--dot:var(--c-base)}[data-a="dom"]{--dot:var(--c-dom)}[data-a="asi"]{--dot:var(--c-asi)}[data-a="glo"]{--dot:#64748b}
+[data-a="term"]{--dot:var(--c-term)}[data-a="git"]{--dot:var(--c-git)}[data-a="html"]{--dot:var(--c-html)}[data-a="js"]{--dot:var(--c-js)}[data-a="cond"]{--dot:var(--c-cond)}[data-a="ej"]{--dot:var(--accent)}[data-a="loop"]{--dot:var(--c-loop)}[data-a="fn"]{--dot:var(--c-fn)}[data-a="arr"]{--dot:var(--c-arr)}[data-a="ia"]{--dot:var(--c-ia)}[data-a="sql"]{--dot:var(--c-sql)}[data-a="obj"]{--dot:var(--c-obj)}[data-a="node"]{--dot:var(--c-node)}[data-a="hc"]{--dot:var(--c-hc)}[data-a="base"]{--dot:var(--c-base)}[data-a="dom"]{--dot:var(--c-dom)}[data-a="asi"]{--dot:var(--c-asi)}[data-a="ata"]{--dot:var(--c-ata)}[data-a="glo"]{--dot:#64748b}
 .demo{margin:10px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
 .demo-lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);background:var(--code-bg);padding:5px 10px;border-bottom:1px solid var(--line)}
 .demo iframe{display:block;width:100%;border:0;background:#fff}
@@ -219,6 +219,7 @@ svg text{font-family:var(--f-body)}
   <a href="#htmlcss" data-a="hc">HTML y CSS</a>
   <a href="#dom" data-a="dom">DOM y eventos</a>
   <a href="#asinc" data-a="asi">Asincronía</a>
+  <a href="#atajos" data-a="ata">Atajos</a>
   <a href="#glosario" data-a="glo">Diccionario</a>
   <a href="#repaso" data-a="rep">Repaso</a>
 </nav>
@@ -5125,6 +5126,90 @@ getCharactersAndPaint();</code></pre>
   pintar();
 })();
 </script>
+
+<section class="area" id="atajos" data-a="ata">
+<h2>Atajos</h2>
+<p class="intro">Chuleta rápida de teclas y trucos que han salido en clase. Para mirar en un momento puntual.</p>
+<style>
+#atajos kbd{font:600 12px/1 var(--f-mono);background:var(--code-bg);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:3px 6px;white-space:nowrap}
+#atajos td:first-child{white-space:nowrap}
+</style>
+<div class="grid">
+  <div class="card esencial"><h3>VS Code</h3>
+  <div class="tbl"><table>
+    <tr><th>Tecla</th><th>Qué hace</th></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>S</kbd></td><td>Guardar</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Deshacer</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td><td>Buscar una palabra en el archivo</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>P</kbd></td><td>Abrir cualquier archivo por su nombre</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>Espacio</kbd></td><td>Forzar las sugerencias</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + clic</td><td>Ir a donde está una función</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>,</kbd></td><td>Abrir los ajustes</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>-</kbd></td><td>Quitar zoom (si se te hizo todo grande)</td></tr>
+    <tr><td><kbd>Insert</kbd></td><td>Si al escribir se borra lo de delante, pulsa esta tecla</td></tr>
+  </table></div></div>
+
+  <div class="card esencial"><h3>HTML (Emmet)</h3>
+  <div class="tbl"><table>
+    <tr><th>Escribe</th><th>Qué hace</th></tr>
+    <tr><td><code>!</code> + <kbd>Tab</kbd></td><td>Toda la estructura del HTML</td></tr>
+    <tr><td><code>lorem</code> + <kbd>Tab</kbd></td><td>Texto de relleno</td></tr>
+    <tr><td><code>lorem20</code> + <kbd>Tab</kbd></td><td>Texto de relleno de 20 palabras</td></tr>
+  </table></div>
+  <ul>
+    <li>Solo funciona en archivos <code>.html</code> y <code>.css</code>, <b>no</b> en <code>.js</code>.</li>
+    <li>Si <kbd>Tab</kbd> no va, prueba <kbd>Enter</kbd> sobre la sugerencia.</li>
+  </ul></div>
+
+  <div class="card esencial"><h3>Live Server</h3>
+  <ul>
+    <li><b>Encender:</b> clic derecho en el <code>.html</code> → <b>Open with Live Server</b>, o el botón <b>Go Live</b> de abajo a la derecha.</li>
+    <li><b>Apagar:</b> pulsa en ese mismo botón (pone <b>Port: 5500</b>).</li>
+    <li>Al guardar, la página se recarga sola.</li>
+    <li>Si no ves nada, mira la <b>barra de direcciones</b>: tiene que ser tu archivo.</li>
+  </ul></div>
+
+  <div class="card esencial"><h3>Navegador</h3>
+  <div class="tbl"><table>
+    <tr><th>Tecla</th><th>Qué hace</th></tr>
+    <tr><td><kbd>F12</kbd></td><td>Herramientas: <b>Console</b> (mensajes) y <b>Elements</b> (el HTML)</td></tr>
+    <tr><td><kbd>F5</kbd></td><td>Recargar la página</td></tr>
+    <tr><td>Flecha de F12</td><td>Arriba a la izquierda: clic en algo de la página y vas a su código</td></tr>
+  </table></div></div>
+
+  <div class="card esencial"><h3>Terminal</h3>
+  <div class="tbl"><table>
+    <tr><th>Tecla / comando</th><th>Qué hace</th></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>C</kbd></td><td>Parar lo que está corriendo (servidor, intervalo…)</td></tr>
+    <tr><td><kbd>↑</kbd></td><td>Repetir el comando anterior</td></tr>
+    <tr><td><code>cd "ruta con espacios"</code></td><td>Si la ruta tiene espacios, entre comillas</td></tr>
+    <tr><td><code>node archivo.js</code></td><td>Ejecutar un JS sin navegador</td></tr>
+    <tr><td><code>npm run dev</code> / <code>npm start</code></td><td>Arrancar el servidor de un proyecto Node</td></tr>
+  </table></div></div>
+
+  <div class="card esencial"><h3>Git (subir cambios)</h3>
+<pre><code>git add .
+git commit -m "mensaje"
+git push</code></pre>
+  <ul>
+    <li><code>git push</code> es lo <b>último</b> que haces. Truco: <code>.push()</code> en arrays también mete al <b>final</b>.</li>
+  </ul></div>
+
+  <div class="card esencial"><h3>MySQL Workbench</h3>
+  <div class="tbl"><table>
+    <tr><th>Tecla</th><th>Qué hace</th></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>Intro</kbd></td><td>Ejecutar la consulta donde está el cursor</td></tr>
+    <tr><td><kbd>Ctrl</kbd> + <kbd>Mayús</kbd> + <kbd>Intro</kbd></td><td>Ejecutar todo el script</td></tr>
+    <tr><td>Botón del rayo</td><td>Si los atajos no van, siempre funciona</td></tr>
+  </table></div></div>
+
+  <div class="card esencial"><h3>Windows</h3>
+  <div class="tbl"><table>
+    <tr><th>Tecla</th><th>Qué hace</th></tr>
+    <tr><td><kbd>Win</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></td><td>Captura de una zona de la pantalla (se copia; pega con <kbd>Ctrl</kbd> + <kbd>V</kbd>)</td></tr>
+  </table></div></div>
+</div>
+</section>
 
 <section class="area" id="glosario" data-a="glo">
 <h2>Diccionario</h2>

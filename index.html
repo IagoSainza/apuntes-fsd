@@ -70,6 +70,14 @@ nav.toc.show{display:flex;position:fixed;inset:58px 12px auto 12px;max-height:ca
 .card:not(.open){padding:12px 18px}
 .card:not(.open)>.cbody{display:none}
 .card>h3:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.card.done{border-top-color:var(--ok)}
+.card.done>h3::before{content:"✓";color:var(--ok);margin-right:8px;font-weight:700}
+.got{display:block;margin:14px 0 0 auto;font:600 13px var(--f-body);padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.got:hover{color:var(--fg);border-color:var(--ok)}
+.card.done .got{color:var(--ok);border-color:var(--ok)}
+nav.toc .got-n{margin-left:auto;font:500 11px var(--f-mono);color:var(--muted)}
+nav.toc .got-n.todo{color:var(--ok)}
+.clase-tag{display:inline-block;vertical-align:middle;margin-left:10px;font:600 12px var(--f-body);letter-spacing:0;padding:3px 9px;border-radius:999px;background:var(--code-bg);border:1px solid var(--line);color:var(--muted)}
 .codebox{position:relative}
 .copy{position:absolute;top:6px;right:6px;font:600 11.5px var(--f-body);padding:3px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;opacity:.85}
 .copy:hover{color:var(--fg);opacity:1}
@@ -1623,7 +1631,7 @@ console.log(filtrarPares(12, 5, 8, 19, 24))   // [12, 8, 24]</code></pre>
 
 <!-- ============ OBJETOS ============ -->
 <section class="area" id="objetos" data-a="obj">
-<h2>Objetos y métodos de arrays</h2>
+<h2>Objetos y métodos de arrays <span class="clase-tag">Clase 9</span></h2>
 <p class="intro">Clase 9 (26/10, sesión 5 especial). El puente entre SQL y JavaScript: lo que en la base de datos es una fila, en JS es un objeto; y la tabla entera, un array de objetos.</p>
 <div class="grid">
   <div class="card span2 esencial"><h3>Lo esencial</h3>
@@ -2007,7 +2015,7 @@ for (let numero of numeros) {
 </section>
 
 <section class="area" id="dom" data-a="dom">
-<h2>DOM y eventos</h2>
+<h2>DOM y eventos <span class="clase-tag">Héctor · clases 21–22</span></h2>
 <p class="intro">Clases 21 y 22, con Héctor. JavaScript ya no solo hace cuentas en la consola: ahora <b>toca la página</b>. Busca cosas, las cambia, crea nuevas, las borra y reacciona a lo que hace el usuario.</p>
 <div class="grid">
   <div class="card span2 esencial"><h3>Lo esencial</h3>
@@ -2366,7 +2374,7 @@ function hideCard(card) {            // "hace magia, no preguntes"
 </section>
 
 <section class="area" id="asinc" data-a="asi">
-<h2>Asincronía</h2>
+<h2>Asincronía <span class="clase-tag">Héctor · clase 23</span></h2>
 <p class="intro">Clase 23 (26/11), con Héctor. Hay cosas que <b>tardan</b>: esperar unos segundos, pedir datos a un servidor… JavaScript <b>no se queda parado esperando</b>: sigue con lo demás y, cuando eso termina, te avisa.</p>
 <div class="grid">
   <div class="card span2 esencial"><h3>Lo esencial</h3>
@@ -2725,7 +2733,7 @@ getCharactersAndPaint();</code></pre>
 
 <!-- ============ HTML Y CSS ============ -->
 <section class="area" id="htmlcss" data-a="hc">
-<h2>HTML y CSS</h2>
+<h2>HTML y CSS <span class="clase-tag">Héctor · clases 16–19</span></h2>
 <p class="intro">Clases 16 a 19, con Héctor. HTML da la <b>estructura</b> de la página (qué hay) y CSS el <b>aspecto</b> (cómo se ve). Primero se aprende que las cosas existen; luego, cuando hacen falta, se buscan.</p>
 <div class="grid">
   <div class="card span2 esencial"><h3>Lo esencial</h3>
@@ -3980,7 +3988,7 @@ git push -u origin feature-login   // 5. la subo (-u solo la primera vez)</code>
 
 <!-- ============ SQL ============ -->
 <section class="area" id="sql" data-a="sql">
-<h2>Bases de datos y SQL</h2>
+<h2>Bases de datos y SQL <span class="clase-tag">Moisés · desde el 14/10</span></h2>
 <p class="intro">Asignatura de Bases de Datos (MySQL y MongoDB) · Profesor Moisés Carretero · desde el 14/10. Una base de datos guarda la información de forma permanente y compartida, y SQL es el idioma para pedirle datos.</p>
 <div class="grid">
   <div class="card span2 esencial"><h3>Lo esencial</h3>
@@ -4402,7 +4410,7 @@ DELETE FROM series WHERE id = 35;</code></pre>
 
 <!-- ============ NODE ============ -->
 <section class="area" id="node" data-a="node">
-<h2>Node.js y API REST</h2>
+<h2>Node.js y API REST <span class="clase-tag">Juan · clases 10–15</span></h2>
 <p class="intro">Clases 10 a 15 con Juan. Node es el backend que une lo de SQL con lo de JavaScript: <b>recibe una petición, busca los datos y los devuelve en JSON</b>. Ordenado por temas, de lo más general a lo más práctico.</p>
 <div class="grid">
   <div class="card span2 esencial"><h3>Lo esencial</h3>
@@ -5844,5 +5852,55 @@ document.querySelectorAll('.demo').forEach(d => {
   document.addEventListener('click', e => {
     if (pan.classList.contains('open') && !pan.contains(e.target) && e.target !== btn) abrir(false);
   });
+})();
+</script>
+<script>
+// "Ya lo entiendo": marca tarjetas en verde y cuenta el avance de cada pestaña (se guarda en este navegador)
+(function () {
+  const CLAVE = 'apuntes-entendidas';
+  let hechas = {};
+  try { hechas = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { hechas = {}; }
+  const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(hechas)); } catch (e) {} };
+  const fuera = ['atajos', 'glosario', 'repaso'];
+  const porArea = {};
+  document.querySelectorAll('section.area').forEach(area => {
+    if (fuera.includes(area.id)) return;
+    const lista = [];
+    area.querySelectorAll('.card').forEach(card => {
+      if (card.classList.contains('esencial')) return;
+      const h = card.querySelector(':scope > h3');
+      const body = card.querySelector(':scope > .cbody');
+      if (!h || !body) return;
+      const id = area.id + '|' + h.textContent.trim();
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'got';
+      const pintar = () => {
+        const si = !!hechas[id];
+        card.classList.toggle('done', si);
+        btn.textContent = si ? '✓ Entendido (pulsa para quitar)' : 'Ya lo entiendo';
+        btn.setAttribute('aria-pressed', si);
+      };
+      btn.addEventListener('click', () => {
+        if (hechas[id]) delete hechas[id]; else hechas[id] = 1;
+        guardar(); pintar(); contar(area.id);
+      });
+      body.append(btn);
+      pintar();
+      lista.push(id);
+    });
+    porArea[area.id] = lista;
+  });
+  function contar(areaId) {
+    const a = document.querySelector('nav.toc > a[href="#' + areaId + '"]');
+    const lista = porArea[areaId];
+    if (!a || !lista || !lista.length) return;
+    let n = a.querySelector('.got-n');
+    if (!n) { n = document.createElement('span'); n.className = 'got-n'; a.append(n); }
+    const ok = lista.filter(id => hechas[id]).length;
+    n.textContent = ok + '/' + lista.length;
+    n.classList.toggle('todo', ok === lista.length);
+  }
+  Object.keys(porArea).forEach(contar);
 })();
 </script>

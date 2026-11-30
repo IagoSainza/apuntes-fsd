@@ -11,7 +11,7 @@
 :root{
   --bg:#f3f5f9; --surface:#ffffff; --fg:#17202e; --muted:#5b6678; --line:#dbe1ea;
   --accent:#2545c4; --accent-soft:#e4e9fb; --mark:#fff1a8; --code-bg:#f0f2f7;
-  --c-term:#0f7a5a; --c-git:#c2410c; --c-html:#7c3aed; --c-js:#2545c4; --c-cond:#b4237a; --c-loop:#0e7490; --c-fn:#a16207; --c-arr:#4d7c0f; --c-ia:#6b5b95; --c-sql:#9f1239; --c-obj:#a21caf; --c-node:#15803d; --c-hc:#be185d; --c-base:#b45309; --c-dom:#0369a1; --c-asi:#4338ca; --c-ata:#475569; --c-rec:#0f766e;
+  --c-term:#0f7a5a; --c-git:#c2410c; --c-html:#7c3aed; --c-js:#2545c4; --c-cond:#b4237a; --c-loop:#0e7490; --c-fn:#a16207; --c-arr:#4d7c0f; --c-ia:#6b5b95; --c-sql:#9f1239; --c-obj:#a21caf; --c-node:#15803d; --c-hc:#be185d; --c-base:#b45309; --c-dom:#0369a1; --c-asi:#4338ca; --c-ata:#475569; --c-rec:#0f766e; --c-err:#b42318;
   --ok:#0f7a5a; --bad:#b42318;
   --tok-com:#6b7686; --tok-str:#0f7a5a; --tok-kw:#9f1f9f; --tok-num:#b45309;
   --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
@@ -21,13 +21,13 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0f141c; --surface:#171e2a; --fg:#e6ebf3; --muted:#9aa5b8; --line:#2a3445;
   --accent:#8ea4ff; --accent-soft:#1f2a4a; --mark:#5a4b0d; --code-bg:#111823;
-  --c-term:#4fd1a5; --c-git:#fb923c; --c-html:#b79cff; --c-js:#8ea4ff; --c-cond:#f472b6; --c-loop:#22d3ee; --c-fn:#facc15; --c-arr:#a3e635; --c-ia:#c4b5fd; --c-sql:#fb7185; --c-obj:#e879f9; --c-node:#86efac; --c-hc:#f9a8d4; --c-base:#fbbf24; --c-dom:#7dd3fc; --c-asi:#a5b4fc; --c-ata:#cbd5e1; --c-rec:#5eead4;
+  --c-term:#4fd1a5; --c-git:#fb923c; --c-html:#b79cff; --c-js:#8ea4ff; --c-cond:#f472b6; --c-loop:#22d3ee; --c-fn:#facc15; --c-arr:#a3e635; --c-ia:#c4b5fd; --c-sql:#fb7185; --c-obj:#e879f9; --c-node:#86efac; --c-hc:#f9a8d4; --c-base:#fbbf24; --c-dom:#7dd3fc; --c-asi:#a5b4fc; --c-ata:#cbd5e1; --c-rec:#5eead4; --c-err:#fca5a5;
   --ok:#4fd1a5; --bad:#f87171;
   --tok-com:#7d889b; --tok-str:#6ee7b7; --tok-kw:#f0abfc; --tok-num:#fdba74; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f141c; --surface:#171e2a; --fg:#e6ebf3; --muted:#9aa5b8; --line:#2a3445;
   --accent:#8ea4ff; --accent-soft:#1f2a4a; --mark:#5a4b0d; --code-bg:#111823;
-  --c-term:#4fd1a5; --c-git:#fb923c; --c-html:#b79cff; --c-js:#8ea4ff; --c-cond:#f472b6; --c-loop:#22d3ee; --c-fn:#facc15; --c-arr:#a3e635; --c-ia:#c4b5fd; --c-sql:#fb7185; --c-obj:#e879f9; --c-node:#86efac; --c-hc:#f9a8d4; --c-base:#fbbf24; --c-dom:#7dd3fc; --c-asi:#a5b4fc; --c-ata:#cbd5e1; --c-rec:#5eead4;
+  --c-term:#4fd1a5; --c-git:#fb923c; --c-html:#b79cff; --c-js:#8ea4ff; --c-cond:#f472b6; --c-loop:#22d3ee; --c-fn:#facc15; --c-arr:#a3e635; --c-ia:#c4b5fd; --c-sql:#fb7185; --c-obj:#e879f9; --c-node:#86efac; --c-hc:#f9a8d4; --c-base:#fbbf24; --c-dom:#7dd3fc; --c-asi:#a5b4fc; --c-ata:#cbd5e1; --c-rec:#5eead4; --c-err:#fca5a5;
   --ok:#4fd1a5; --bad:#f87171;
   --tok-com:#7d889b; --tok-str:#6ee7b7; --tok-kw:#f0abfc; --tok-num:#fdba74; color-scheme:dark}
 
@@ -93,6 +93,29 @@ nav.toc .got-n.todo{color:var(--ok)}
 .stp-bar button{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
 .stp-bar button:disabled{opacity:.4;cursor:default}
 .stp-cnt{font-size:13px;color:var(--muted)}
+.try-ed{width:100%;font:13px/1.55 var(--f-mono);background:var(--code-bg);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;resize:vertical;tab-size:4}
+.try-ed:focus{outline:2px solid var(--accent);outline-offset:1px}
+.try-bar{display:flex;gap:8px;margin:8px 0}
+.try-bar button{font:600 13px var(--f-body);padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.try-bar .try-run{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .try-bar .try-run{color:#0f141c}
+.try-out{font:13px/1.5 var(--f-mono);border:1px dashed var(--line);border-radius:8px;padding:8px 12px;min-height:38px}
+.try-out:empty::before{content:"Aquí saldrá el resultado";color:var(--muted);font-family:var(--f-body)}
+.try-l{white-space:pre-wrap;overflow-wrap:anywhere}
+.try-l.err{color:var(--bad)}
+.try-l.hint{color:var(--muted);font-family:var(--f-body)}
+#errores td:first-child code{white-space:normal}
+kbd{font:600 12px/1 var(--f-mono);background:var(--code-bg);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:2px 6px}
+@media (max-width:640px){
+  .tools{flex-wrap:wrap}
+  .tools .search{order:-1;flex:1 1 100%}
+  #errores .tbl table,#errores .tbl tbody,#errores .tbl tr,#errores .tbl td{display:block;width:100%}
+  #errores .tbl tr:first-child{display:none}
+  #errores .tbl tr{border-bottom:1px solid var(--line);padding:8px 0}
+  #errores .tbl td{border:0;padding:2px 0}
+  #errores .tbl td:first-child{font-weight:600;margin-bottom:2px}
+  #errores .tbl td:nth-child(3)::before{content:"→ ";color:var(--ok);font-weight:700}
+}
 .codebox{position:relative}
 .copy{position:absolute;top:6px;right:6px;font:600 11.5px var(--f-body);padding:3px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;opacity:.85}
 .copy:hover{color:var(--fg);opacity:1}
@@ -197,7 +220,7 @@ svg text{font-family:var(--f-body)}
 .fc-dot2{fill:var(--c-git)}
 
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-[data-a="term"]{--dot:var(--c-term)}[data-a="git"]{--dot:var(--c-git)}[data-a="html"]{--dot:var(--c-html)}[data-a="js"]{--dot:var(--c-js)}[data-a="cond"]{--dot:var(--c-cond)}[data-a="ej"]{--dot:var(--accent)}[data-a="loop"]{--dot:var(--c-loop)}[data-a="fn"]{--dot:var(--c-fn)}[data-a="arr"]{--dot:var(--c-arr)}[data-a="ia"]{--dot:var(--c-ia)}[data-a="sql"]{--dot:var(--c-sql)}[data-a="obj"]{--dot:var(--c-obj)}[data-a="node"]{--dot:var(--c-node)}[data-a="hc"]{--dot:var(--c-hc)}[data-a="base"]{--dot:var(--c-base)}[data-a="dom"]{--dot:var(--c-dom)}[data-a="asi"]{--dot:var(--c-asi)}[data-a="ata"]{--dot:var(--c-ata)}[data-a="rec"]{--dot:var(--c-rec)}[data-a="glo"]{--dot:#64748b}
+[data-a="term"]{--dot:var(--c-term)}[data-a="git"]{--dot:var(--c-git)}[data-a="html"]{--dot:var(--c-html)}[data-a="js"]{--dot:var(--c-js)}[data-a="cond"]{--dot:var(--c-cond)}[data-a="ej"]{--dot:var(--accent)}[data-a="loop"]{--dot:var(--c-loop)}[data-a="fn"]{--dot:var(--c-fn)}[data-a="arr"]{--dot:var(--c-arr)}[data-a="ia"]{--dot:var(--c-ia)}[data-a="sql"]{--dot:var(--c-sql)}[data-a="obj"]{--dot:var(--c-obj)}[data-a="node"]{--dot:var(--c-node)}[data-a="hc"]{--dot:var(--c-hc)}[data-a="base"]{--dot:var(--c-base)}[data-a="dom"]{--dot:var(--c-dom)}[data-a="asi"]{--dot:var(--c-asi)}[data-a="ata"]{--dot:var(--c-ata)}[data-a="rec"]{--dot:var(--c-rec)}[data-a="err"]{--dot:var(--c-err)}[data-a="glo"]{--dot:#64748b}
 .demo{margin:10px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff}
 .demo-lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);background:var(--code-bg);padding:5px 10px;border-bottom:1px solid var(--line)}
 .demo iframe{display:block;width:100%;border:0;background:#fff}
@@ -231,6 +254,7 @@ svg text{font-family:var(--f-body)}
   <div class="toc-grp">Empezar</div>
   <a href="#base" data-a="base">⭐ Lo esencial</a>
   <a href="#recetas" data-a="rec">Recetas</a>
+  <a href="#errores" data-a="err">Me sale un error</a>
   <a href="#atajos" data-a="ata">Atajos</a>
   <a href="#glosario" data-a="glo">Diccionario</a>
   <div class="toc-grp">JavaScript</div>
@@ -262,6 +286,18 @@ svg text{font-family:var(--f-body)}
 <h2>Lo esencial para trabajar</h2>
 <p class="intro">La base de un junior full stack. Lo que se usa <b>cada día</b>. El resto, se busca.</p>
 <div class="grid">
+
+  <div class="card span2 esencial"><h3>Cómo usar estos apuntes</h3>
+  <ul>
+    <li><b>Menú</b> (a la izquierda; en el móvil, botón <b>☰ Índice</b>): los temas van por bloques, de lo más fácil a lo más difícil.</li>
+    <li><b>Buscador</b> de arriba: escribe una palabra (<code>fetch</code>, <code>WHERE</code>, <code>push</code>…) y solo quedan las tarjetas que la tienen.</li>
+    <li><b>Diccionario</b>: pulsa la tecla <kbd>D</kbd> o el botón de abajo a la izquierda. Te dice en una frase qué hace una palabra y, si la pulsas, te lleva a su tarjeta.</li>
+    <li>Las <b>tarjetas</b> se abren pulsando su título. <b>Abrir todo</b> las abre todas.</li>
+    <li>Al final de cada tarjeta: <b>Ya lo entiendo</b>. Se pone en verde y en el menú ves tu avance (por ejemplo <b>3/17</b>). Se guarda en tu navegador.</li>
+    <li><b>Pruébalo tú</b>: en los temas de JavaScript hay cajas para escribir código y ejecutarlo aquí mismo.</li>
+    <li>¿Un error rojo? Pestaña <b>Me sale un error</b>. ¿Montar algo desde cero? <b>Recetas</b>. ¿Una tecla? <b>Atajos</b>. ¿Repasar? <b>Repaso</b>.</li>
+    <li>🌙 / ☀️ arriba: modo oscuro o claro.</li>
+  </ul></div>
 
   <h3 class="grp">1 · El mapa</h3>
 
@@ -661,6 +697,97 @@ git commit -m "Primer commit"</code></pre></li>
 </div>
 </section>
 
+<section class="area" id="errores" data-a="err">
+<h2>Me sale un error</h2>
+<p class="intro">Busca aquí el mensaje rojo que te sale (o escríbelo en el buscador de arriba). Cada uno dice <b>qué pasa</b> y <b>qué hacer</b>.</p>
+<div class="grid">
+  <div class="card span2 esencial"><h3>Antes de nada: cómo leer un error</h3>
+  <ul>
+    <li><b>Lee solo la primera línea.</b> Tiene el <b>tipo</b> (<code>ReferenceError</code>, <code>TypeError</code>…) y el <b>mensaje</b>.</li>
+    <li>A la derecha (navegador) o debajo (terminal) sale <b>archivo:línea</b>, por ejemplo <code>main.js:12</code>. Ve a esa línea… y mira también la de <b>justo antes</b>.</li>
+    <li>Lo de <code>node:internal</code> y <code>node_modules</code> no es tuyo: busca la primera línea que sea de <b>tus</b> archivos.</li>
+    <li>¿No sabes qué vale algo? Pon un <code>console.log(cosa)</code> justo antes de donde falla.</li>
+    <li>Un error a la vez: arregla <b>el primero</b> y vuelve a probar. Muchas veces los demás desaparecen solos.</li>
+  </ul></div>
+
+  <h3 class="grp">1 · JavaScript (consola del navegador o Node)</h3>
+
+  <div class="card span2"><h3>Errores de JavaScript</h3>
+  <div class="tbl"><table>
+    <tr><th>Mensaje</th><th>Qué pasa</th><th>Qué hacer</th></tr>
+    <tr><td><code>x is not defined</code></td><td>Usas un nombre que JS no conoce.</td><td>Revisa que esté bien escrito (mayúsculas también), que lo hayas creado y que no esté dentro de otras <code>{ }</code>.</td></tr>
+    <tr><td><code>Cannot access 'x' before initialization</code></td><td>Usas una variable antes de la línea donde la creas.</td><td>Mueve el <code>let</code>/<code>const</code> más arriba.</td></tr>
+    <tr><td><code>Assignment to constant variable</code></td><td>Intentas cambiar una <code>const</code>.</td><td>Si va a cambiar, créala con <code>let</code>.</td></tr>
+    <tr><td><code>x is not a function</code></td><td>Pones <code>()</code> a algo que no es una función, o el nombre está mal escrito.</td><td>Revisa el nombre (<code>setTimeout</code>, <code>addEventListener</code>…) y que sea una función.</td></tr>
+    <tr><td><code>Cannot read properties of undefined (reading 'x')</code></td><td>Lo que hay antes del punto no existe.</td><td><code>console.log</code> de lo de antes del punto. Suele ser una posición de array que no existe o un campo mal escrito.</td></tr>
+    <tr><td><code>Unexpected token</code> / <code>Unexpected identifier</code></td><td>Error al escribir: falta o sobra un símbolo.</td><td>Mira esa línea y la anterior: <code>( ) { }</code> sin cerrar, <code>;</code> donde va <code>,</code>, un <code>;</code> antes de <code>else</code>, <code>else ()</code> con paréntesis…</td></tr>
+    <tr><td><code>await is only valid in async functions</code></td><td>Usas <code>await</code> en una función normal.</td><td>Ponle <code>async</code> delante: <code>async function …</code></td></tr>
+    <tr><td><code>Uncaught (in promise)</code></td><td>Una promesa falló y nadie atrapó el error.</td><td>Mete el <code>await</code> en un <code>try / catch</code>.</td></tr>
+    <tr><td>El <code>if</code> entra siempre</td><td>Has puesto <code>=</code> (guarda) en vez de <code>===</code> (compara).</td><td>Para comparar, <code>===</code>.</td></tr>
+  </table></div></div>
+
+  <div class="card span2"><h3>No sale ningún error… pero no pasa nada</h3>
+  <ul>
+    <li>¿Has <b>llamado</b> a la función? Crearla no la ejecuta: falta <code>miFuncion();</code></li>
+    <li>¿Has <b>guardado</b> el archivo (<kbd>Ctrl</kbd> + <kbd>S</kbd>)?</li>
+    <li>¿Estás en la pestaña <b>Console</b> de F12 y no en Elements?</li>
+    <li>¿El navegador tiene abierta <b>tu</b> página? Mira la barra de direcciones.</li>
+    <li>¿El <code>&lt;script&gt;</code> apunta al archivo correcto y lleva <code>defer</code>?</li>
+  </ul></div>
+
+  <h3 class="grp">2 · Página web (DOM y fetch)</h3>
+
+  <div class="card span2"><h3>Errores en la página</h3>
+  <div class="tbl"><table>
+    <tr><th>Mensaje</th><th>Qué pasa</th><th>Qué hacer</th></tr>
+    <tr><td><code>Cannot read properties of null (reading 'addEventListener')</code></td><td><code>querySelector</code> no encontró nada y devolvió <code>null</code>.</td><td>Revisa el selector (<code>#</code> para id, <code>.</code> para clase) y que el <code>&lt;script&gt;</code> lleve <code>defer</code>.</td></tr>
+    <tr><td><code>404 (Not Found)</code></td><td>Esa URL o ese archivo no existe.</td><td>Revisa la URL letra a letra, o la ruta de la imagen/archivo.</td></tr>
+    <tr><td><code>429 (Too Many Requests)</code></td><td>La API te limita: has hecho demasiadas peticiones.</td><td>Tu código puede estar bien. Espera un rato o prueba otro día.</td></tr>
+    <tr><td><code>Failed to fetch</code></td><td>No se pudo llegar al servidor.</td><td>¿URL bien escrita? Si es tu API, ¿está encendida (<code>npm run dev</code>)?</td></tr>
+    <tr><td><code>… blocked by CORS policy</code></td><td>Tu API no deja que la página le pida datos.</td><td>En la API: <code>npm install cors</code> y <code>app.use(cors())</code>.</td></tr>
+  </table></div></div>
+
+  <h3 class="grp">3 · Node y Express</h3>
+
+  <div class="card span2"><h3>Errores del servidor</h3>
+  <div class="tbl"><table>
+    <tr><th>Mensaje</th><th>Qué pasa</th><th>Qué hacer</th></tr>
+    <tr><td><code>EADDRINUSE</code> (puerto en uso)</td><td>Ya hay un servidor abierto en ese puerto.</td><td>Ciérralo con <kbd>Ctrl</kbd> + <kbd>C</kbd> en su terminal, o cierra esa terminal.</td></tr>
+    <tr><td><code>Cannot find module</code></td><td>No encuentra un archivo o librería.</td><td>Revisa la ruta del <code>import</code> (con <code>./</code> y terminada en <code>.js</code>) o haz <code>npm install</code>.</td></tr>
+    <tr><td><code>Cannot use import statement outside a module</code></td><td>Node no sabe que usas <code>import</code>.</td><td>En <code>package.json</code>: <code>"type": "module"</code>.</td></tr>
+    <tr><td><code>Cannot destructure property 'x' of 'req.body' as it is undefined</code></td><td>No llega el body.</td><td>Falta <code>app.use(express.json())</code>, o en Fetch Client no mandaste <b>Body → Raw → JSON</b>.</td></tr>
+    <tr><td><code>"" is not valid JSON</code></td><td>Mandaste el body vacío.</td><td>Pega el objeto JSON en el body.</td></tr>
+    <tr><td><code>Bind parameters must not contain undefined</code></td><td>Algún <code>?</code> del SQL recibe <code>undefined</code>.</td><td>Revisa los nombres de los campos, o pon un valor por defecto: <code>{ campo = null }</code>.</td></tr>
+    <tr><td><code>{"message":"Not found"}</code></td><td>La ruta no existe en tu API.</td><td>Revisa la URL y el verbo (GET, POST…) en tus rutas.</td></tr>
+  </table></div></div>
+
+  <h3 class="grp">4 · MySQL</h3>
+
+  <div class="card span2"><h3>Errores de la base de datos</h3>
+  <div class="tbl"><table>
+    <tr><th>Mensaje</th><th>Qué pasa</th><th>Qué hacer</th></tr>
+    <tr><td><code>ER_ACCESS_DENIED_ERROR</code></td><td>Usuario o contraseña de MySQL mal.</td><td>Revisa el <code>.env</code> y reinicia el servidor.</td></tr>
+    <tr><td><code>ECONNREFUSED … 3306</code></td><td>MySQL no está encendido.</td><td>Ábrelo (Workbench o los servicios de Windows).</td></tr>
+    <tr><td><code>Unknown database</code></td><td>Esa base de datos no existe.</td><td>Revisa el nombre en el <code>.env</code> o ejecuta el script que la crea.</td></tr>
+    <tr><td><code>Table … doesn't exist</code> / <code>Unknown column</code></td><td>Nombre de tabla o columna mal escrito.</td><td>Compáralo con la tabla en Workbench (sin tildes, minúsculas…).</td></tr>
+    <tr><td><code>Cannot delete or update a parent row</code></td><td>Clave foránea: hay filas hijas que dependen de esta.</td><td>Borra o cambia primero las hijas (ej.: las mascotas antes que el dueño).</td></tr>
+    <tr><td><code>Error 1064</code> (syntax)</td><td>El SQL está mal escrito.</td><td>Mira justo donde dice <i>near '…'</i>: suele faltar una coma o sobrar una.</td></tr>
+  </table></div></div>
+
+  <h3 class="grp">5 · Git y terminal</h3>
+
+  <div class="card span2"><h3>Errores de Git y la terminal</h3>
+  <div class="tbl"><table>
+    <tr><th>Mensaje</th><th>Qué pasa</th><th>Qué hacer</th></tr>
+    <tr><td><code>not a git repository</code></td><td>Estás en una carpeta que no es tu proyecto.</td><td><code>pwd</code> para ver dónde estás y <code>cd</code> a la carpeta buena.</td></tr>
+    <tr><td><code>nothing to commit</code></td><td>No hay cambios nuevos.</td><td>¿Guardaste los archivos? Si sí, ya estaba todo subido.</td></tr>
+    <tr><td><code>rejected … fetch first</code></td><td>En GitHub hay cambios que tú no tienes.</td><td><code>git pull</code> y luego <code>git push</code>.</td></tr>
+    <tr><td><code>No such file or directory</code></td><td>Esa ruta no existe.</td><td>Revisa la ruta. Si tiene espacios, va entre comillas: <code>cd "Trabajo clase"</code>.</td></tr>
+    <tr><td><code>npm</code> no se reconoce</td><td>Node no está instalado o VS Code no se ha enterado.</td><td>Instala Node (LTS) y cierra y abre VS Code.</td></tr>
+  </table></div></div>
+</div>
+</section>
+
 <section class="area" id="atajos" data-a="ata">
 <h2>Atajos</h2>
 <p class="intro">Chuleta rápida de teclas y trucos que han salido en clase. Para mirar en un momento puntual.</p>
@@ -1014,6 +1141,15 @@ h1.textContent = "hola"                 // le cambio el texto</code></pre>
     <li><code>%</code> da el resto (par si <code>n % 2 === 0</code>) · <code>&amp;&amp;</code> y · <code>||</code> o · <code>!</code> no.</li>
   </ul></div>
 
+  <div class="card span2"><h3>Pruébalo tú</h3>
+  <p>Cambia el código y pulsa <b>▶ Ejecutar</b> (o <kbd>Ctrl</kbd> + <kbd>Intro</kbd>). Lo que salga con <code>console.log</code> aparece debajo. Si lo rompes, <b>Volver al ejemplo</b>.</p>
+  <div class="try"><template>
+let nombre = 'Ana';
+let edad = 20;
+
+console.log(`Hola, soy ${nombre} y tengo ${edad} años`);
+console.log(typeof edad);</template></div></div>
+
   <div class="card"><h3>Variables: let y const</h3>
 <pre><code>let edad = 25      // let: puede cambiar
 edad = 26          // ✔ válido
@@ -1104,6 +1240,19 @@ console.log('tiene ${edad} años')
     <li><code>if</code> + <code>if</code> son preguntas independientes (pueden cumplirse las dos); <code>else if</code> es una sola decisión.</li>
     <li>Sin <code>;</code> detrás del <code>if (...)</code>: si lo pones, el if no hace nada.</li>
   </ul></div>
+
+  <div class="card span2"><h3>Pruébalo tú</h3>
+  <p>Cambia el código y pulsa <b>▶ Ejecutar</b> (o <kbd>Ctrl</kbd> + <kbd>Intro</kbd>). Lo que salga con <code>console.log</code> aparece debajo. Si lo rompes, <b>Volver al ejemplo</b>.</p>
+  <div class="try"><template>
+const nota = 7;
+
+if (nota &gt;= 9) {
+    console.log('Sobresaliente');
+} else if (nota &gt;= 5) {
+    console.log('Aprobado');
+} else {
+    console.log('Suspenso');
+}</template></div></div>
 
   <div class="card"><h3>if · if/else</h3>
 <pre><code>// if: solo se ejecuta si la condición es true
@@ -1238,6 +1387,16 @@ console.log(alumns)</code></pre>
     <li><code>for…in</code> recorre las <b>claves</b> de un objeto (<code>name</code>, <code>race</code>…). El valor se saca con <code>obj[key]</code>.</li>
     <li>Lo que va dentro del bucle se repite en <b>cada vuelta</b>; lo que va después, una sola vez.</li>
   </ul></div>
+
+  <div class="card span2"><h3>Pruébalo tú</h3>
+  <p>Cambia el código y pulsa <b>▶ Ejecutar</b> (o <kbd>Ctrl</kbd> + <kbd>Intro</kbd>). Lo que salga con <code>console.log</code> aparece debajo. Si lo rompes, <b>Volver al ejemplo</b>.</p>
+  <div class="try"><template>
+let total = 0;
+
+for (let i = 1; i &lt;= 5; i++) {
+    total += i;
+    console.log('Vuelta ' + i + ', total: ' + total);
+}</template></div></div>
 
   <div class="card"><h3>for: cuando sabes cuántas vueltas</h3>
 <pre><code>for (let i = 0; i < 5; i++) {
@@ -1374,6 +1533,16 @@ console.log(sum / products.length)   // la media</code></pre>
     <li>Cuando llega a un <code>return</code>, la función se acaba. En los bucles, el return va <b>después</b> del for.</li>
     <li>Lo creado dentro de una función solo existe dentro (ámbito).</li>
   </ul></div>
+
+  <div class="card span2"><h3>Pruébalo tú</h3>
+  <p>Cambia el código y pulsa <b>▶ Ejecutar</b> (o <kbd>Ctrl</kbd> + <kbd>Intro</kbd>). Lo que salga con <code>console.log</code> aparece debajo. Si lo rompes, <b>Volver al ejemplo</b>.</p>
+  <div class="try"><template>
+function saludar(nombre) {
+    return 'Hola, ' + nombre;
+}
+
+console.log(saludar('Ana'));
+console.log(saludar('Luis'));</template></div></div>
 
   <div class="card"><h3>Las dos partes: declarar y llamar</h3>
 <pre><code>// 1. DECLARACIÓN: las reglas del juego (aún no se ejecuta)
@@ -1599,6 +1768,16 @@ swap(['Mesirve', 'Cristiano', 'Muralla'], 0, 1)
     <li>Con <code>[ ]</code> a un texto sacas una letra: <code>"Marta"[0]</code> → "M".</li>
   </ul></div>
 
+  <div class="card span2"><h3>Pruébalo tú</h3>
+  <p>Cambia el código y pulsa <b>▶ Ejecutar</b> (o <kbd>Ctrl</kbd> + <kbd>Intro</kbd>). Lo que salga con <code>console.log</code> aparece debajo. Si lo rompes, <b>Volver al ejemplo</b>.</p>
+  <div class="try"><template>
+const frutas = ['manzana', 'pera'];
+
+frutas.push('kiwi');
+console.log(frutas);
+console.log(frutas.length);
+console.log(frutas[0]);</template></div></div>
+
   <div class="card"><h3>Crear y leer</h3>
 <pre><code>const frutas = ['Pera', 'Manzana', 'Platano', 'Ciruela']
 //   posición:     0        1          2          3
@@ -1676,6 +1855,15 @@ console.log(filtrarPares(12, 5, 8, 19, 24))   // [12, 8, 24]</code></pre>
     <li>Dentro va una función flecha: <code>producto =&gt; producto.precio &lt; 20</code> ("para cada producto, ¿cumple?").</li>
     <li>Por pasos: filter → guardas → map → guardas. Mejor que todo en una línea.</li>
   </ul></div>
+
+  <div class="card span2"><h3>Pruébalo tú</h3>
+  <p>Cambia el código y pulsa <b>▶ Ejecutar</b> (o <kbd>Ctrl</kbd> + <kbd>Intro</kbd>). Lo que salga con <code>console.log</code> aparece debajo. Si lo rompes, <b>Volver al ejemplo</b>.</p>
+  <div class="try"><template>
+const persona = { nombre: 'Ana', edad: 20 };
+
+console.log(persona.nombre);
+persona.edad++;
+console.log(persona);</template></div></div>
 
   <h3 class="grp">1 · Objetos</h3>
 
@@ -2420,6 +2608,17 @@ function hideCard(card) {            // "hace magia, no preguntes"
     <li><code>await</code> = "espérate a que termine la promesa". Solo funciona dentro de una <code>async function</code>. Los errores, con <code>try / catch</code>.</li>
     <li><code>fetch(url)</code> pide datos a una API → <code>await response.json()</code> los convierte en un objeto de JS.</li>
   </ul></div>
+
+  <div class="card span2"><h3>Pruébalo tú</h3>
+  <p>Cambia el código y pulsa <b>▶ Ejecutar</b> (o <kbd>Ctrl</kbd> + <kbd>Intro</kbd>). Lo que salga con <code>console.log</code> aparece debajo. Si lo rompes, <b>Volver al ejemplo</b>.</p>
+  <div class="try"><template>
+console.log('Empezamos');
+
+setTimeout(function () {
+    console.log('Han pasado 2 segundos');
+}, 2000);
+
+console.log('Terminamos');</template></div></div>
 
   <h3 class="grp">1 · Tiempo: setTimeout y setInterval</h3>
 
@@ -5904,7 +6103,7 @@ document.querySelectorAll('.demo').forEach(d => {
   let hechas = {};
   try { hechas = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) { hechas = {}; }
   const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(hechas)); } catch (e) {} };
-  const fuera = ['atajos', 'glosario', 'repaso'];
+  const fuera = ['atajos', 'glosario', 'repaso', 'errores'];
   const porArea = {};
   document.querySelectorAll('section.area').forEach(area => {
     if (fuera.includes(area.id)) return;
@@ -6036,5 +6235,47 @@ document.querySelectorAll('.demo').forEach(d => {
     pintar();
   });
   pintar();
+})();
+</script>
+<script>
+// "Pruébalo tú": escribir código y ejecutarlo aquí mismo
+(function () {
+  const fmt = v => {
+    if (typeof v === 'string') return v;
+    if (typeof v === 'function') return 'function ' + (v.name || '');
+    try { return JSON.stringify(v, null, 1).replace(/\n\s*/g, ' '); } catch (e) { return String(v); }
+  };
+  document.querySelectorAll('.try').forEach(raiz => {
+    const inicial = raiz.querySelector('template').innerHTML.replace(/^\n/, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+    raiz.innerHTML = '<textarea class="try-ed" spellcheck="false" aria-label="Código para probar"></textarea>' +
+      '<div class="try-bar"><button type="button" class="try-run">▶ Ejecutar</button><button type="button" class="try-reset">Volver al ejemplo</button></div>' +
+      '<div class="try-out" aria-live="polite"></div>';
+    const ed = raiz.querySelector('.try-ed'), out = raiz.querySelector('.try-out');
+    ed.value = inicial;
+    ed.rows = Math.min(16, inicial.split('\n').length + 1);
+    ed.addEventListener('keydown', e => {
+      if (e.key === 'Tab') { e.preventDefault(); const p = ed.selectionStart; ed.setRangeText('    ', p, ed.selectionEnd, 'end'); }
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); ejecutar(); }
+    });
+    const linea = (txt, cls) => { const d = document.createElement('div'); d.className = 'try-l ' + (cls || ''); d.textContent = txt; out.append(d); };
+    function ejecutar() {
+      out.innerHTML = '';
+      const consola = {
+        log: (...a) => linea(a.map(fmt).join(' ')),
+        error: (...a) => linea(a.map(fmt).join(' '), 'err'),
+        warn: (...a) => linea(a.map(fmt).join(' '), 'err')
+      };
+      try {
+        const r = new Function('console', ed.value)(consola);
+        if (r && typeof r.catch === 'function') r.catch(e => linea(String(e), 'err'));
+      } catch (e) {
+        linea(e.name + ': ' + e.message, 'err');
+        linea('¿No sabes qué significa? Busca el mensaje en la pestaña «Me sale un error».', 'hint');
+      }
+      if (!out.children.length) linea('(No ha salido nada. ¿Te falta un console.log?)', 'hint');
+    }
+    raiz.querySelector('.try-run').addEventListener('click', ejecutar);
+    raiz.querySelector('.try-reset').addEventListener('click', () => { ed.value = inicial; out.innerHTML = ''; });
+  });
 })();
 </script>

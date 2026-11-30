@@ -78,6 +78,20 @@ nav.toc.show{display:flex;position:fixed;inset:58px 12px auto 12px;max-height:ca
 nav.toc .got-n{margin-left:auto;font:500 11px var(--f-mono);color:var(--muted)}
 nav.toc .got-n.todo{color:var(--ok)}
 .clase-tag{display:inline-block;vertical-align:middle;margin-left:10px;font:600 12px var(--f-body);letter-spacing:0;padding:3px 9px;border-radius:999px;background:var(--code-bg);border:1px solid var(--line);color:var(--muted)}
+.stp-code{font:13px/1.5 var(--f-mono);background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:8px 0;margin:8px 0 12px;overflow-x:auto}
+.stp-ln{padding:1px 14px;white-space:pre;color:var(--muted);border-left:3px solid transparent}
+.stp-ln.com{font-style:italic;opacity:.8}
+.stp-ln.on{background:var(--accent-soft);color:var(--fg);border-left-color:var(--accent)}
+.stp-exp{min-height:68px;margin-bottom:10px}
+.stp-vals{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px}
+.stp-v{border:1px solid var(--line);border-radius:8px;padding:6px 10px;min-width:0}
+.stp-v.new{border-color:var(--accent);background:var(--accent-soft)}
+.stp-k{font:12px var(--f-mono);color:var(--muted)}
+.stp-x{font:14px var(--f-mono);overflow-wrap:anywhere}
+.stp-bar{display:flex;align-items:center;gap:10px}
+.stp-bar button{font:inherit;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
+.stp-bar button:disabled{opacity:.4;cursor:default}
+.stp-cnt{font-size:13px;color:var(--muted)}
 .codebox{position:relative}
 .copy{position:absolute;top:6px;right:6px;font:600 11.5px var(--f-body);padding:3px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;opacity:.85}
 .copy:hover{color:var(--fg);opacity:1}
@@ -1114,6 +1128,15 @@ if (temperatura &gt; 25) {
   <li><span class="idea">Pon primero la condición más restrictiva</span> y al final la más genérica.</li>
   <li>El <code>else</code> final recoge "todo lo demás" (valores no válidos).</li></ul></div>
 
+  <div class="card span2"><h3>Paso a paso: if / else if / else</h3>
+  <p>Niveles de cliente según sus puntos (con 150 puntos). Pulsa <b>Siguiente</b>: la línea marcada es la que se ejecuta y abajo ves qué vale cada cosa.</p>
+  <div class="stp" data-stp="elseif"></div>
+  <ul>
+    <li>JS mira las condiciones <b>de arriba abajo</b> y entra en la <b>primera</b> que da <code>true</code>.</li>
+    <li>En cuanto entra en una, <b>el resto ni se mira</b>.</li>
+    <li>Con <code>&amp;&amp;</code> tienen que cumplirse <b>las dos</b> partes.</li>
+  </ul></div>
+
   <div class="card span2"><h3>Diagrama: if / else if / else (ejemplo de notas)</h3>
 <div class="diagram"><svg viewBox="0 0 620 400" role="img" aria-label="Diagrama de flujo de if, else if y else"><defs><marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fc-arrow"/></marker></defs><polygon points="200,20 340,60 200,100 60,60" class="fc-dec"/><text x="200" y="60.0" class="fc-t">¿nota &gt;= 9?</text><path d="M340,60 L390,60" class="fc-line" marker-end="url(#ah2)"/><text x="352" y="48" class="fc-lab" text-anchor="start">sí</text><rect x="390" y="40" width="170" height="40" rx="8" class="fc-box"/><text x="475.0" y="60.0" class="fc-t">Sobresaliente</text><path d="M200,100 L200,130" class="fc-line" marker-end="url(#ah2)"/><text x="208" y="115" class="fc-lab" text-anchor="start">no</text><polygon points="200,130 340,170 200,210 60,170" class="fc-dec"/><text x="200" y="170.0" class="fc-t">¿nota &gt;= 5?</text><path d="M340,170 L390,170" class="fc-line" marker-end="url(#ah2)"/><text x="352" y="158" class="fc-lab" text-anchor="start">sí</text><rect x="390" y="150" width="170" height="40" rx="8" class="fc-box"/><text x="475.0" y="170.0" class="fc-t">Aprobado</text><path d="M200,210 L200,250" class="fc-line" marker-end="url(#ah2)"/><text x="208" y="230" class="fc-lab" text-anchor="start">no</text><rect x="110" y="250" width="180" height="40" rx="8" class="fc-box"/><text x="200.0" y="270.0" class="fc-t">Suspenso</text><path d="M560,60 L590,60 L590,370 L290,370" class="fc-line" marker-end="url(#ah2)"/><path d="M560,170 L590,170" class="fc-line" /><path d="M200,290 L200,350" class="fc-line" marker-end="url(#ah2)"/><rect x="110" y="350" width="180" height="40" rx="8" class="fc-end"/><text x="200.0" y="370.0" class="fc-t">sigue el programa</text></svg></div>
   <p>Pregunta de arriba abajo y entra <b>solo en el primer camino que cumple</b>. Los demás se los salta. Por eso las condiciones más exigentes van primero. Al final, todos los caminos siguen por el mismo sitio.</p></div>
@@ -1224,6 +1247,15 @@ console.log(alumns)</code></pre>
     <tr><td><code>i &lt; 5</code></td><td>Sigue mientras i sea menor que 5.</td></tr>
     <tr><td><code>i++</code></td><td>Al acabar cada vuelta suma 1 a i.</td></tr>
   </table></div></div>
+  <div class="card span2"><h3>Paso a paso: cómo da vueltas un for</h3>
+  <p>Un bucle que suma 1 + 2 + 3. Pulsa <b>Siguiente</b>: la línea marcada es la que se ejecuta y abajo ves qué vale cada cosa.</p>
+  <div class="stp" data-stp="bucle"></div>
+  <ul>
+    <li>Orden de cada vuelta: <b>pregunta</b> → <b>hace lo de dentro</b> → <b>i++</b> → vuelve a preguntar.</li>
+    <li>La variable que acumula (<code>total</code>) va <b>fuera</b> del bucle.</li>
+    <li>El bucle se acaba cuando la pregunta da <code>false</code>.</li>
+  </ul></div>
+
   <div class="card"><h3>while y do-while</h3>
 <pre><code>let n = 0
 while (n < 3) {       // mira la condición ANTES
@@ -4866,6 +4898,15 @@ app.put('/update/pais/:id', updateCountry)   // la ruta solo dice qué función 
   </ul>
   <p class="tip">El <b>README.md</b> sirve para apuntar la arquitectura del proyecto. Con un buen prompt, la IA te puede crear toda esta estructura de carpetas vacía para cada proyecto nuevo.</p></div>
 
+  <div class="card span2"><h3>Paso a paso: el viaje de una petición (ruta → controlador → modelo)</h3>
+  <p>Qué pasa cuando alguien pide <code>GET /api/mascotas/2</code> a la API de la veterinaria. Pulsa <b>Siguiente</b>: la línea marcada es la que se ejecuta y abajo ves qué vale cada cosa.</p>
+  <div class="stp" data-stp="api"></div>
+  <ul>
+    <li>Las <b>rutas</b> deciden a qué función va cada URL.</li>
+    <li>El <b>controlador</b> coge los datos de la petición (<code>req.params</code>, <code>req.body</code>) y responde con <code>res.json</code>.</li>
+    <li>El <b>modelo</b> es el único que habla con la base de datos (SQL).</li>
+  </ul></div>
+
   <div class="card"><h3>Empezar el proyecto</h3>
 <pre><code>mkdir 2_api_veterinaria &amp;&amp; cd 2_api_veterinaria
 npm init -y                        # y en package.json: "type": "module"
@@ -5902,5 +5943,81 @@ document.querySelectorAll('.demo').forEach(d => {
     n.classList.toggle('todo', ok === lista.length);
   }
   Object.keys(porArea).forEach(contar);
+})();
+</script>
+<script>
+// Dibujos paso a paso (bucle, else if, ruta → controlador → modelo)
+(function () {
+  const STP = {
+    bucle: {
+      L: ["let total = 0;", "", "for (let i = 1; i <= 3; i++) {", "    total += i;", "}", "", "console.log(total);"],
+      S: [
+        {on:[0], t:"Se crea total con 0. Va FUERA del bucle para que no se borre en cada vuelta.", v:{"total":"0"}, n:["total"]},
+        {on:[2], t:"Empieza el for: crea i con 1. Esta parte (let i = 1) solo se hace una vez, al principio.", v:{"total":"0","i":"1"}, n:["i"]},
+        {on:[2], t:"Pregunta: ¿i <= 3? ¿1 <= 3? Sí → entra en el bucle.", v:{"total":"0","i":"1","¿i <= 3?":"true"}, n:["¿i <= 3?"]},
+        {on:[3], t:"Vuelta 1. total += i → 0 + 1 = 1.", v:{"total":"1","i":"1"}, n:["total"]},
+        {on:[2], t:"Fin de la vuelta: i++ → i pasa a 2. Vuelve a preguntar: ¿2 <= 3? Sí.", v:{"total":"1","i":"2","¿i <= 3?":"true"}, n:["i"]},
+        {on:[3], t:"Vuelta 2. total += i → 1 + 2 = 3.", v:{"total":"3","i":"2"}, n:["total"]},
+        {on:[2], t:"i++ → i pasa a 3. ¿3 <= 3? Sí (es igual).", v:{"total":"3","i":"3","¿i <= 3?":"true"}, n:["i"]},
+        {on:[3], t:"Vuelta 3. total += i → 3 + 3 = 6.", v:{"total":"6","i":"3"}, n:["total"]},
+        {on:[2], t:"i++ → i pasa a 4. ¿4 <= 3? NO → el bucle se acaba y salta a lo que hay después de la }.", v:{"total":"6","i":"4","¿i <= 3?":"false"}, n:["i","¿i <= 3?"]},
+        {on:[6], t:"Fuera del bucle. Se enseña total: 6 (1 + 2 + 3).", v:{"total":"6"}, n:[]}
+      ]
+    },
+    elseif: {
+      L: ["const puntos = 150;", "", "if (puntos >= 0 && puntos <= 99) {", "    console.log('Nivel Bronce');", "} else if (puntos >= 100 && puntos <= 299) {", "    console.log('Nivel Plata');", "} else if (puntos >= 300) {", "    console.log('Nivel Oro');", "} else {", "    console.log('Valor no válido');", "}"],
+      S: [
+        {on:[0], t:"Se guardan los puntos: 150.", v:{"puntos":"150"}, n:["puntos"]},
+        {on:[2], t:"Primera pregunta. 150 >= 0 → true. 150 <= 99 → false. Con && tienen que cumplirse las dos: true && false → false. No entra.", v:{"puntos":"150","150 >= 0":"true","150 <= 99":"false","resultado":"false"}, n:["resultado"]},
+        {on:[4], t:"Como la primera falló, pasa al else if. 150 >= 100 → true. 150 <= 299 → true. true && true → true. ¡Entra!", v:{"puntos":"150","150 >= 100":"true","150 <= 299":"true","resultado":"true"}, n:["resultado"]},
+        {on:[5], t:"Se ejecuta lo de dentro: sale 'Nivel Plata'.", v:{"puntos":"150","consola":"Nivel Plata"}, n:["consola"]},
+        {on:[6,7,8,9,10], t:"Ya entró en un camino, así que el resto (Oro y el else) ni se mira. En una cadena if / else if / else, solo se entra en UNO.", v:{"puntos":"150","consola":"Nivel Plata"}, n:[]}
+      ]
+    },
+    api: {
+      L: ["// Petición: GET http://localhost:3000/api/mascotas/2", "", "// app.js", "app.use('/api', apiRoutes)", "", "// api.routes.js", "router.use('/mascotas', mascotasRoutes)", "", "// mascotas.routes.js", "router.get('/:idMascota', getById)", "", "// mascotas.controller.js", "const getById = async (req, res) => {", "    const mascota = await selectById(Number(req.params.idMascota))", "    res.json(mascota)", "}", "", "// mascotas.model.js", "const selectById = async (idMascota) => {", "    const [result] = await db.execute('select * from mascota where id = ?', [idMascota])", "    return result[0]", "}"],
+      S: [
+        {on:[0], t:"Llega una petición desde el navegador o Fetch Client: GET /api/mascotas/2.", v:{"falta por leer":"/api/mascotas/2"}, n:["falta por leer"]},
+        {on:[3], t:"app.js: empieza por /api → se lo pasa a las rutas de la API. Ya ha 'gastado' el /api.", v:{"falta por leer":"/mascotas/2"}, n:["falta por leer"]},
+        {on:[6], t:"api.routes.js: empieza por /mascotas → se lo pasa a las rutas de mascotas.", v:{"falta por leer":"/2"}, n:["falta por leer"]},
+        {on:[9], t:"mascotas.routes.js: /2 encaja con /:idMascota. Guarda el 2 en req.params.idMascota y llama al controlador getById.", v:{"req.params.idMascota":"'2' (texto)"}, n:["req.params.idMascota"]},
+        {on:[13], t:"Controlador: convierte el '2' en número y llama al modelo. Con await se queda esperando a la base de datos.", v:{"req.params.idMascota":"'2'","idMascota":"2","mascota":"esperando…"}, n:["idMascota","mascota"]},
+        {on:[19], t:"Modelo: hace la consulta SQL. El ? se cambia por el 2 → select * from mascota where id = 2.", v:{"idMascota":"2","SQL":"... where id = 2"}, n:["SQL"]},
+        {on:[20], t:"MySQL devuelve una lista de filas. result[0] es la primera (y única): la mascota 2. return la devuelve al controlador.", v:{"result":"[ {id: 2, nombre: …} ]","devuelve":"{id: 2, nombre: …}"}, n:["devuelve"]},
+        {on:[13], t:"De vuelta en el controlador: mascota ya tiene los datos.", v:{"mascota":"{id: 2, nombre: …}"}, n:["mascota"]},
+        {on:[14], t:"res.json(mascota) manda los datos en JSON a quien hizo la petición. Fin del viaje.", v:{"respuesta":"{ \"id\": 2, \"nombre\": … }"}, n:["respuesta"]}
+      ]
+    }
+  };
+  document.querySelectorAll('.stp').forEach(raiz => {
+    const d = STP[raiz.dataset.stp];
+    if (!d) return;
+    raiz.innerHTML = '<div class="stp-code"></div><div class="stp-exp"></div><div class="stp-vals"></div>' +
+      '<div class="stp-bar"><button type="button" class="stp-prev">Anterior</button><button type="button" class="stp-next">Siguiente</button><span class="stp-cnt"></span></div>';
+    const code = raiz.querySelector('.stp-code');
+    d.L.forEach(l => { const e = document.createElement('div'); e.className = 'stp-ln' + (l.startsWith('//') ? ' com' : ''); e.textContent = l || ' '; code.append(e); });
+    const lineas = [...code.children];
+    const exp = raiz.querySelector('.stp-exp'), vals = raiz.querySelector('.stp-vals');
+    const prev = raiz.querySelector('.stp-prev'), next = raiz.querySelector('.stp-next'), cnt = raiz.querySelector('.stp-cnt');
+    let i = 0;
+    function pintar() {
+      const s = d.S[i];
+      lineas.forEach((e, k) => e.classList.toggle('on', s.on.includes(k)));
+      exp.textContent = s.t;
+      vals.innerHTML = '';
+      for (const k in s.v) {
+        const b = document.createElement('div');
+        b.className = 'stp-v' + (s.n.includes(k) ? ' new' : '');
+        const a = document.createElement('div'); a.className = 'stp-k'; a.textContent = k;
+        const x = document.createElement('div'); x.className = 'stp-x'; x.textContent = s.v[k];
+        b.append(a, x); vals.append(b);
+      }
+      cnt.textContent = (i + 1) + ' de ' + d.S.length;
+      prev.disabled = i === 0; next.disabled = i === d.S.length - 1;
+    }
+    prev.addEventListener('click', () => { if (i > 0) { i--; pintar(); } });
+    next.addEventListener('click', () => { if (i < d.S.length - 1) { i++; pintar(); } });
+    pintar();
+  });
 })();
 </script>

@@ -116,6 +116,12 @@ kbd{font:600 12px/1 var(--f-mono);background:var(--code-bg);border:1px solid var
   #errores .tbl td:first-child{font-weight:600;margin-bottom:2px}
   #errores .tbl td:nth-child(3)::before{content:"→ ";color:var(--ok);font-weight:700}
 }
+.corto{border-left:3px solid var(--accent);background:var(--accent-soft);padding:8px 12px;border-radius:0 8px 8px 0;margin:0 0 12px}
+.mini-t{font:600 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:12px 0 2px}
+.mini-t:first-child{margin-top:0}
+nav.toc.show{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+body.toc-abierto{overflow:hidden;touch-action:none}
+body.toc-abierto nav.toc.show{touch-action:pan-y}
 .codebox{position:relative}
 .copy{position:absolute;top:6px;right:6px;font:600 11.5px var(--f-body);padding:3px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;opacity:.85}
 .copy:hover{color:var(--fg);opacity:1}
@@ -2146,6 +2152,7 @@ console.log(sum / count)</code></pre>
   </ul></div>
 
   <div class="card span2"><h3>Repaso con Héctor (19/11): resueltos en clase, paso a paso</h3>
+  <p class="corto"><b>En corto:</b> Entra por capas: <b>array → objeto → propiedad</b>. <code>pop</code> quita el último y lo devuelve (cuidado con llamarlo dos veces). Programa por trozos, con <code>console.log</code>.</p>
 <pre><code>// 1. Juguetes con más de 15 ventas → a otro array
 const popularToys = []
 for (let toy of toys) {                  // toys = el array, toy = cada juguete
@@ -2181,6 +2188,7 @@ for (let food of foodSchedule) {
   <p class="tip">Para juntar los mayores en un lado y los menores en otro: dos arrays vacíos y <code>push</code> en cada rama del <code>if</code>. Los ejercicios están en la carpeta <b>repaso js</b> del repo (las carpetas S2, S3… no significan nada).</p></div>
 
   <div class="card span2"><h3>Lo que hay que recordar de los ejercicios</h3>
+  <p class="corto"><b>En corto:</b> <code>pop</code> te <b>devuelve</b> lo que quita. <code>map</code> también sirve para sacar una propiedad. <code>find</code> = uno, <code>filter</code> = varios. Ve por pasos, guardando en variables.</p>
   <ul>
     <li><b>pop:</b> no "tira" el elemento, <b>te lo devuelve</b>. Sirve, por ejemplo, para sacar a alguien de la lista de suspensos y meterlo en la de aprobados: <code>const ultimo = lista.pop()</code>.</li>
     <li><b>map no es solo para cuentas:</b> también para <b>sacar una propiedad</b> de cada objeto: <code>usuarios.map(usuario =&gt; usuario.email)</code> te da solo los emails.</li>
@@ -3156,6 +3164,7 @@ function nextPage() {
 <p class="intro">Clases 16 a 19, con Héctor. HTML da la <b>estructura</b> de la página (qué hay) y CSS el <b>aspecto</b> (cómo se ve). Primero se aprende que las cosas existen; luego, cuando hacen falta, se buscan.</p>
 <div class="grid">
   <div class="card span2 esencial"><h3>Lo esencial</h3>
+  <p class="mini-t">HTML</p>
   <ul>
     <li>HTML <b>no es un lenguaje de programación</b>: es un lenguaje de <b>marcas</b>. Todo va envuelto en etiquetas, y es estático (no hace cosas por sí solo).</li>
     <li>Casi todas las etiquetas se abren y se cierran: <code>&lt;p&gt;…&lt;/p&gt;</code>. Algunas son <b>autocontenidas</b> y no se cierran: <code>&lt;br&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>.</li>
@@ -3163,6 +3172,9 @@ function nextPage() {
     <li>Los <b>atributos</b> dan información a una etiqueta: <code>nombre="valor"</code>, con comillas dobles. Ej.: <code>&lt;img src="gatos.jpg"&gt;</code>.</li>
     <li>Rutas: <b>relativas</b> (desde el archivo: <code>img/gato.jpg</code>, <code>../img/gato.jpg</code>) o <b>absolutas</b> (desde la raíz del proyecto: <code>/img/gato.jpg</code>).</li>
     <li>Formularios: cada campo es un <code>&lt;input&gt;</code> con <code>type</code>, <code>id</code> y <code>name</code>, y su <code>&lt;label for="id"&gt;</code>.</li>
+  </ul>
+  <p class="mini-t">CSS</p>
+  <ul>
     <li>CSS se carga de 3 formas; la buena es un archivo aparte: <code>&lt;link rel="stylesheet" href="styles.css"&gt;</code>.</li>
     <li>Ábrelo siempre con <b>Live Server</b>, no con doble clic.</li>
     <li>Selectores: <code>p</code> (etiqueta), <code>.clase</code>, <code>#id</code>, <code>.padre p</code> (dentro de). Si dos reglas chocan, gana la <b>más específica</b>.</li>
@@ -3170,6 +3182,9 @@ function nextPage() {
     <li><b>Flexbox</b> va en el <b>padre</b>: <code>display: flex</code> + <code>justify-content</code> (dirección del flex) + <code>align-items</code> (el otro eje) + <code>flex-wrap: wrap</code>.</li>
     <li><code>position: absolute</code> (respecto a la página) o <code>fixed</code> (pegado a la pantalla) + <code>z-index</code> para las capas.</li>
     <li>F12 es tu amigo: ves las cajas y las reglas tachadas.</li>
+  </ul>
+  <p class="mini-t">Efectos y responsive</p>
+  <ul>
     <li><code>:hover</code> (ratón encima) + <code>transition</code> en el elemento = cambios suaves. <code>@keyframes</code> + <code>animation</code> = movimiento solo. <code>::before</code>/<code>::after</code> con <code>content</code> añaden contenido.</li>
     <li><b>Responsive</b> = que se vea bien en todos los tamaños. Se escribe primero el móvil y luego <code>@media screen and (min-width: 768px) { … }</code> cambia solo lo necesario en pantallas más grandes.</li>
     <li><code>calc(100% - 300px)</code> = "lo que sobre".</li>
@@ -3739,6 +3754,7 @@ body {
 }</code></pre></div>
 
   <div class="card span2"><h3>La barra de arriba: header, logo y navbar</h3>
+  <p class="corto"><b>En corto:</b> Logo en su caja con tamaño fijo; el menú con <code>width: 100%</code> para que <code>justify-content</code> pueda repartir. En imágenes, fija solo el ancho <b>o</b> el alto.</p>
 <pre><code>&lt;header class="header"&gt;
     &lt;div class="logo"&gt;
         &lt;img src="assets/logo.jpg" alt="logo"&gt;
@@ -3973,6 +3989,7 @@ a:active        { color: orange; }   /* mientras lo estás pulsando */</code></p
   <h3 class="grp">19 · Las herramientas del navegador (F12)</h3>
 
   <div class="card"><h3>Elements y Styles</h3>
+  <p class="corto"><b>En corto:</b> <b>Elements</b> = el HTML vivo (lo que cambies ahí no se guarda). <b>Styles</b> = las reglas del elemento: las tachadas pierden, y si la tuya ni sale, el selector está mal.</p>
   <ul>
     <li><b>Elements</b> enseña el <b>DOM</b>: el HTML ya interpretado por el navegador. Puedes cambiarlo o borrar cosas para probar, pero <b>no cambias tu archivo</b>: al recargar, vuelve todo. El DOM se usará mucho con JavaScript.</li>
     <li><b>Styles</b> enseña todas las reglas que afectan al elemento, ordenadas por especificidad. Las que <b>pierden</b> salen <b>tachadas</b>.</li>
@@ -4133,6 +4150,7 @@ p {
   <h3 class="grp">23 · Botón de volver arriba</h3>
 
   <div class="card span2"><h3>La flecha fija abajo a la derecha</h3>
+  <p class="corto"><b>En corto:</b> Un <b>enlace</b> con <code>position: fixed</code> abajo a la derecha. Ojo: <code>transform</code> es una sola propiedad, así que <code>scale</code> y <code>rotate</code> se pisan.</p>
 <pre><code>&lt;header class="header" id="header"&gt; … &lt;/header&gt;
 
 &lt;div class="scroll-up"&gt;
@@ -4365,6 +4383,7 @@ git push -u origin feature-login   // 5. la subo (-u solo la primera vez)</code>
   <p>Línea de arriba: <b>main</b>. Sales de ella con una rama nueva (abajo), haces tus commits (puntos naranjas), la subes con <b>push</b> y vuelve a main con la <b>Pull Request</b>. Después actualizas main en tu ordenador.</p></div>
 
   <div class="card span2"><h3>Flujo de trabajo con una rama</h3>
+  <p class="corto"><b>En corto:</b> <b>main actualizado → rama nueva → commits pequeños → push de la rama → Pull Request en GitHub → volver a main y pull.</b></p>
   <p>Sirve para cada ejercicio o cada cosa nueva que hagas. Si lo sigues en orden, Git no da sorpresas:</p>
   <ol>
     <li><b>Partir de main actualizado:</b> <code>git switch main</code> y <code>git pull</code>.</li>
@@ -4813,12 +4832,13 @@ DELETE FROM series WHERE id = 35;</code></pre>
   <p class="tip"><b>Matiz:</b> en MySQL, con la configuración normal, <code>'lucia'</code> encuentra también <code>'Lucía'</code>: no distingue mayúsculas ni tildes al comparar textos. En otras bases de datos (o en DB Fiddle con otro motor) sí puede distinguirlas.</p></div>
 
   <div class="card"><h3>Entorno de práctica y lo que viene</h3>
+  <p class="corto"><b>En corto:</b> Dónde practicar SQL: <b>DB Fiddle</b> (en la web), <b>MySQL Workbench</b> o <b>VS Code</b> (puerto 3306, usuario root). Si la IA te da una consulta, busca <code>UPDATE</code>/<code>DELETE</code> sin <code>WHERE</code> antes de ejecutarla: no hay Ctrl+Z.</p>
   <ul>
     <li><b>DB Fiddle</b> (db-fiddle.com): a la izquierda (<i>Schema SQL</i>) se crean las tablas con <code>CREATE TABLE</code> y se meten datos con <code>INSERT INTO</code>. A la derecha (<i>Query SQL</i>) se escriben los <code>SELECT</code>.</li>
     <li><b>Tablas de clase:</b> <code>clase</code> (nombre, edad, ciudad, serie y plataforma favoritas, horas de móvil, mascotas), <code>recetas_cocina</code> (plato, ingredientes, tiempo, dificultad, comensales, tipo), <code>pokemon</code> (ataque, defensa, velocidad, generación, legendario) / <code>tipos</code>, la base de series: <code>series</code>, <code>plataformas</code>, <code>usuarios</code> y <code>valoraciones</code>, y el proyecto <b>Ecoswap</b> (intercambio de productos entre usuarios, con categorías y favoritos).</li>
     <li><b>MySQL Server</b> (instalado en el ordenador): funciona en el puerto <code>3306</code> con el usuario <code>root</code> y la contraseña que pusiste al instalarlo. Trae dos bases de práctica: <code>sakila</code> (un videoclub: películas, actores, alquileres) y <code>world</code> (países, ciudades e idiomas).</li>
     <li><b>Desde VS Code:</b> con una extensión de MySQL te conectas con host <code>localhost</code> (o <code>127.0.0.1</code>), puerto <code>3306</code>, usuario <code>root</code> y tu contraseña.</li>
-    <li><b>MySQL Workbench</b> (MySQL instalado en el ordenador): <code>Ctrl+Intro</code> ejecuta la consulta donde está el cursor y <code>Ctrl+Mayús+Intro</code> todo el script. Si un atajo no va, el botón del <b>rayo</b> siempre funciona.</li>
+    <li><b>MySQL Workbench:</b> sus atajos están en la pestaña <b>Atajos</b>.</li>
     <li><b>Siguiente:</b> MongoDB (base de datos NoSQL de documentos) en la nube con MongoDB Atlas.</li>
   </ul>
   <p class="tip"><b>Si la IA te da una consulta</b>, léela antes de ejecutarla: busca un <code>UPDATE</code> o <code>DELETE</code> sin <code>WHERE</code>, o un <code>OR 1 = 1</code> (hace que el <code>WHERE</code> se cumpla siempre y afecta a todo). En una base de datos <b>no hay Ctrl+Z</b>.</p>
@@ -4833,14 +4853,21 @@ DELETE FROM series WHERE id = 35;</code></pre>
 <p class="intro">Clases 10 a 15 con Juan. Node es el backend que une lo de SQL con lo de JavaScript: <b>recibe una petición, busca los datos y los devuelve en JSON</b>. Ordenado por temas, de lo más general a lo más práctico.</p>
 <div class="grid">
   <div class="card span2 esencial"><h3>Lo esencial</h3>
+  <p class="mini-t">La API</p>
   <ul>
     <li>Node = JavaScript fuera del navegador. Una API REST devuelve <b>datos en JSON</b>, no páginas.</li>
     <li>CRUD: <code>GET</code> leer · <code>POST</code> crear · <code>PUT</code> actualizar · <code>DELETE</code> borrar. Siempre se responde algo.</li>
     <li>Pedir datos tarda: es <b>asíncrono</b>. Una promesa acaba en <code>resolve</code> o <code>reject</code>; se usa con <code>await</code> dentro de <code>async</code> y <code>try / catch</code>.</li>
+  </ul>
+  <p class="mini-t">El proyecto y Express</p>
+  <ul>
     <li>Proyecto: <code>npm init</code> con <code>"type": "module"</code>, librerías con <code>npm install</code>, archivos conectados con <code>export</code> / <code>import</code> (con <code>.js</code>).</li>
     <li>Express: <code>app.verbo('/ruta', (req, res) =&gt; { … })</code> + <code>app.listen(3000)</code>. Se arranca con <code>npm run dev</code> y se para con <b>Ctrl + C</b>.</li>
     <li>Datos por la URL → <code>req.params</code> (siempre texto). Datos por el cuerpo → <code>req.body</code> (necesita <code>app.use(express.json())</code>).</li>
     <li>Buscar uno → <code>find</code> (o <code>undefined</code>). Buscar varios → <code>filter</code> (o <code>[]</code>).</li>
+  </ul>
+  <p class="mini-t">Con base de datos</p>
+  <ul>
     <li>Proyecto real: <b>index.js → app.js → routes → middlewares → controllers → models → MySQL</b>. Las contraseñas van en <code>.env</code>, que nunca se sube a GitHub, y se leen con <code>process.env.NOMBRE</code>.</li>
     <li>El controlador responde (<code>res.json</code>); el modelo consulta MySQL (<code>await db.execute(…)</code>). Los dos son <code>async</code>.</li>
     <li>Valores en la consulta con <code>?</code> y un array (<code>execute('… where id = ?', [id])</code>), nunca con <code>${}</code>: evita la inyección SQL.</li>
@@ -5261,6 +5288,7 @@ app.put('/update/pais/:id', updateCountry)   // la ruta solo dice qué función 
     <h3 class="grp">7 · API con base de datos: la veterinaria</h3>
 
   <div class="card span2"><h3>Arquitectura por capas (MVC sin vistas)</h3>
+  <p class="corto"><b>En corto:</b> Cada carpeta hace <b>una sola cosa</b> y habla con la siguiente: <b>index → app → routes → controllers → models → MySQL</b>. Las carpetas son siempre las mismas; cambian los nombres de los archivos.</p>
   <p>Una API REST cabría en un solo archivo, pero sería imposible de mantener. Se reparte en carpetas, <b>cada una con una sola responsabilidad</b>, y cada capa solo habla con la siguiente.</p>
 <pre><code>2_api_veterinaria/
 ├── index.js            ← arranca el servidor HTTP
@@ -5318,6 +5346,7 @@ node_modules</code></pre>
   <p class="tip">Las imágenes, vídeos o PDFs no van al repositorio: un repo es para código. <code>node_modules</code> tampoco, porque <code>npm install</code> lo vuelve a crear a partir del <code>package.json</code>.</p></div>
 
   <div class="card span2"><h3>La base de datos: dueños y mascotas (1:N)</h3>
+  <p class="corto"><b>En corto:</b> Un dueño, muchas mascotas: la mascota guarda <code>id_dueno</code> (la FK). Si fuera muchos a muchos, haría falta una tabla intermedia. DNI, teléfono o código postal son <b>texto</b>, no número.</p>
 <pre><code>CREATE TABLE dueno (
     id INT AUTO_INCREMENT PRIMARY KEY,
     dni CHAR(9),
@@ -5566,6 +5595,7 @@ const getAll = async (req, res) =&gt; {
   <h3 class="grp">9 · El CRUD completo de la veterinaria</h3>
 
   <div class="card span2"><h3>La receta: siempre es igual</h3>
+  <p class="corto"><b>En corto:</b> Cada endpoint es siempre <b>ruta → controlador → modelo</b>. Las rutas exportan el <code>router</code>; controlador y modelo exportan sus funciones, con <b>nombres distintos</b> entre ellos.</p>
   <p>Una vez montados <code>index.js</code>, <code>app.js</code> y <code>api.routes.js</code>, no se vuelven a tocar. A partir de ahí, cada endpoint es repetir lo mismo: <b>ruta → controlador → modelo</b>.</p>
   <ol>
     <li><b>Ruta</b> (<code>entidad.routes.js</code>): verbo + ruta + nombre de la función del controlador.</li>
@@ -6463,5 +6493,15 @@ document.querySelectorAll('.demo').forEach(d => {
     raiz.querySelector('.try-run').addEventListener('click', ejecutar);
     raiz.querySelector('.try-reset').addEventListener('click', () => { ed.value = inicial; out.innerHTML = ''; });
   });
+})();
+</script>
+<script>
+// Móvil: mientras el índice está abierto, la página de fondo no se mueve
+(function () {
+  const toc = document.getElementById('toc');
+  if (!toc) return;
+  const sync = () => document.body.classList.toggle('toc-abierto', toc.classList.contains('show'));
+  new MutationObserver(sync).observe(toc, { attributes: true, attributeFilter: ['class'] });
+  sync();
 })();
 </script>

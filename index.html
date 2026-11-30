@@ -123,6 +123,8 @@ nav.toc.show{overscroll-behavior:contain;-webkit-overflow-scrolling:touch;max-he
 body.toc-abierto{overflow:hidden}
 body.toc-abierto #dicBtn{display:none}
 @media (min-width:1000px){nav.toc.show{max-height:calc(100vh - 84px);padding-bottom:0}}
+.toc-cerrar{display:none}
+@media (max-width:999px){nav.toc.show .toc-cerrar{display:block;position:sticky;top:-10px;z-index:1;margin:-10px -10px 6px;padding:12px;font:600 14px var(--f-body);text-align:center;background:var(--surface);color:var(--fg);border:0;border-bottom:1px solid var(--line);border-radius:12px 12px 0 0;cursor:pointer}}
 .codebox{position:relative}
 .copy{position:absolute;top:6px;right:6px;font:600 11.5px var(--f-body);padding:3px 8px;border-radius:6px;border:1px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer;opacity:.85}
 .copy:hover{color:var(--fg);opacity:1}
@@ -258,6 +260,7 @@ svg text{font-family:var(--f-body)}
 </div>
 <div class="layout">
 <nav class="toc" id="toc" aria-label="Índice">
+  <button type="button" class="toc-cerrar" id="tocCerrar">✕ Cerrar índice</button>
   <div class="toc-grp">Empezar</div>
   <a href="#base" data-a="base">⭐ Lo esencial</a>
   <a href="#recetas" data-a="rec">Recetas</a>
@@ -6504,5 +6507,18 @@ document.querySelectorAll('.demo').forEach(d => {
   const sync = () => document.body.classList.toggle('toc-abierto', toc.classList.contains('show'));
   new MutationObserver(sync).observe(toc, { attributes: true, attributeFilter: ['class'] });
   sync();
+})();
+</script>
+<script>
+// Móvil: cerrar el índice sin elegir tema (botón, tocar fuera o Esc)
+(function () {
+  const toc = document.getElementById('toc');
+  const btnToc = document.getElementById('btnToc');
+  const cerrar = () => { toc.classList.remove('show'); if (btnToc) btnToc.setAttribute('aria-expanded', false); };
+  document.getElementById('tocCerrar').addEventListener('click', cerrar);
+  document.addEventListener('click', e => {
+    if (toc.classList.contains('show') && !toc.contains(e.target) && !(btnToc && btnToc.contains(e.target))) cerrar();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && toc.classList.contains('show')) cerrar(); });
 })();
 </script>

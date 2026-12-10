@@ -5852,7 +5852,8 @@ router.delete('/:bookId', remove);</code></pre>
   <ul>
     <li>Nuevo esquema (icono de base de datos) → nombre <code>api_books</code> → Apply.</li>
     <li><b>Doble clic</b> en el esquema para seleccionarlo; luego pegas el <code>CREATE TABLE</code> y lo ejecutas con el <b>rayo</b>.</li>
-    <li>Tablas: <code>books</code> (título, autor, ISBN, género, año, precio, stock) y <code>users</code>.</li>
+    <li>Tablas: <code>books</code> (title, author, isbn, genre, published_year, price, stock) y <code>users</code> (name, email, password, created_at).</li>
+    <li>Plantilla de Mario: <code>github.com/mariogiron/express-init-template</code>. El proyecto de clase está en el repo, en <code>4_nodejs/3_api_books</code>.</li>
     <li>Añadir columna: llave inglesa de la tabla → <code>password</code> <code>VARCHAR(255)</code> + <b>NN</b> (not null) → Apply.</li>
     <li>La contraseña se guardará <b>encriptada</b>: si pones <code>12345</code>, en la base de datos se guarda otro texto que lo oculta.</li>
   </ul></div>
